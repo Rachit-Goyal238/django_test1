@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .social-icons a {
+            margin: 0 10px;
+            font-size: 1.5rem;
+            color: #0a3d62;
+            transition: color 0.3s;
+        }
+        .social-icons a:hover {
+            color: #0056b3;
+        }
+        iframe {
+            border: 0;
+            width: 100%;
+            height: 300px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <div class="container my-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h1 class="card-title text-center mb-4">Contact Us</h1>
+
+                <!-- Contact Info -->
+                <div class="row gy-4 mb-4">
+                    <div class="col-md-4 text-center">
+                        <h5 class="text-primary">📞 Phone</h5>
+                        <p class="text-muted">+91 98765 43210</p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <h5 class="text-primary">📧 Email</h5>
+                        <p class="text-muted">contact@yourwebsite.com</p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <h5 class="text-primary">🏢 Office Address</h5>
+                        <p class="text-muted">
+                            123, 2nd Floor, ABC Towers,<br>
+                            Main Street, New Delhi,<br>
+                            India - 110001
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <h4 class="text-center mb-4 text-primary">Send Us a Message</h4>
+                <form method = "post" action="">
+                    {% csrf_token %}
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" name="name" class="form-control" placeholder="Your name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Address</label>
+                            <input type="email" name="email" class="form-control" placeholder="you@example.com" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="subject" class="form-label">Subject</label>
+                        <input type="text" name="subject" class="form-control" placeholder="Subject" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea name="message" class="form-control" rows="5" placeholder="Write your message..." required></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary px-5">Send Message</button>
+                    </div>
+                    
+                    {% if x %}
+                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    {{ x }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    {% endif %}
+                </form>
+
+                <!-- Map -->
+                <h4 class="text-center mt-5 mb-3 text-primary">Find Us Here</h4>
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14010.73095178085!2d77.215006!3d28.632861!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd4cb2ffeb39%3A0x4b5a9d5f9393d4df!2sConnaught%20Place%2C%20New%20Delhi!5e0!3m2!1sen!2sin!4v1719306101586!5m2!1sen!2sin" 
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+
+                <!-- Social Links -->
+                <h4 class="text-center mt-5 mb-3 text-primary">Connect with Us</h4>
+                <div class="text-center social-icons mb-4">
+                    <a href="#" target="_blank"><i class="bi bi-facebook"></i></a>
+                    <a href="#" target="_blank"><i class="bi bi-twitter"></i></a>
+                    <a href="#" target="_blank"><i class="bi bi-instagram"></i></a>
+                    <a href="#" target="_blank"><i class="bi bi-linkedin"></i></a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+</body>
+</html>
